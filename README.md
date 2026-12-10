@@ -1,3 +1,7 @@
+# Seven Sins — Link
+
+https://mammspaghetti.github.io/SevenSinsSite/
+
 # Seven Sins — Plateforme
 
 Site vitrine (téléchargement + démo / explication) du jeu Unity 2D d'horreur *Seven Sins*, construit avec Vite, React et TypeScript.
