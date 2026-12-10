@@ -1,0 +1,231 @@
+.app {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  /* légère vignette pour assombrir les bords */
+  background: radial-gradient(ellipse at 50% 35%, #141111 0%, var(--bg) 70%);
+}
+
+/* ---------- Navbar ---------- */
+.nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-brand {
+  font-size: 15px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--text-h);
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-links button {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  padding: 4px 0;
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text);
+  cursor: pointer;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.nav-links button:hover,
+.nav-links button:focus-visible {
+  color: var(--text-h);
+  outline: none;
+}
+
+.nav-links button[aria-current='page'] {
+  color: var(--text-h);
+  border-bottom-color: var(--blood-bright);
+}
+
+/* ---------- Décor : objets liés aux péchés ---------- */
+.relic {
+  position: absolute;
+  z-index: 0;
+  color: var(--blood);
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.relic-crown {
+  width: 220px;
+  top: 14%;
+  left: 6%;
+  transform: rotate(-12deg);
+}
+
+.relic-coin {
+  width: 170px;
+  bottom: 12%;
+  right: 8%;
+  transform: rotate(8deg);
+}
+
+.relic-flame {
+  width: 130px;
+  top: 22%;
+  right: 14%;
+  opacity: 0.16;
+}
+
+/* ---------- Pages ---------- */
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 12svh 24px 10svh;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+  font-size: 13px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--blood-bright);
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-size: clamp(44px, 9vw, 88px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-h);
+  text-shadow: 0 0 40px rgba(122, 20, 20, 0.35);
+}
+
+h2 {
+  margin: 0 0 32px;
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-h);
+}
+
+.tagline {
+  max-width: 520px;
+  margin: 0 auto 48px;
+  font-style: italic;
+}
+
+.sins {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  margin: 0 auto 56px;
+  padding: 24px 0;
+  max-width: 620px;
+  list-style: none;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.sins li::before {
+  content: attr(data-n);
+  margin-right: 8px;
+  color: var(--blood-bright);
+}
+
+.download {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 40px;
+  border: 1px solid var(--blood);
+  background: transparent;
+  color: var(--text-h);
+  font: inherit;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: not-allowed;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.download:hover {
+  background: rgba(122, 20, 20, 0.18);
+  border-color: var(--blood-bright);
+}
+
+.download small {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--text);
+}
+
+/* ---------- Note de l'éditeur ---------- */
+.note {
+  text-align: left;
+}
+
+.note h2 {
+  text-align: center;
+}
+
+.note p {
+  margin: 0 0 1.4em;
+  text-align: justify;
+}
+
+.note p:first-of-type::first-letter {
+  float: left;
+  margin: 4px 10px 0 0;
+  font-size: 3.4em;
+  line-height: 0.8;
+  color: var(--blood-bright);
+}
+
+.signature {
+  margin-top: 2em;
+  text-align: right;
+  font-style: italic;
+  color: var(--text-h);
+}
+
+@media (max-width: 640px) {
+  .nav {
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 20px;
+  }
+
+  .relic-crown {
+    width: 140px;
+  }
+
+  .relic-coin {
+    width: 110px;
+  }
+
+  .relic-flame {
+    display: none;
+  }
+}
