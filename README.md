@@ -1,32 +1,55 @@
-# React + TypeScript + Vite
+# Seven Sins — Plateforme
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Site vitrine (téléchargement + démo / explication) du jeu Unity 2D d'horreur *Seven Sins*, construit avec Vite, React et TypeScript.
 
-Currently, two official plugins are available:
+## Développement local
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev       # serveur local avec rechargement à chaud
+npm run lint      # oxlint
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Build
+
+```bash
+npm run build     # typecheck (tsc -b) puis build Vite → dossier dist/
+npm run preview   # sert le build de production en local
+```
+
+Le site est construit avec `base: './'` (voir [vite.config.ts](vite.config.ts)) : il fonctionne sous n'importe quel sous-chemin, par exemple `https://<utilisateur>.github.io/<depot>/`.
+
+## Déploiement sur GitHub Pages
+
+Le déploiement est automatique via [.github/workflows/deploy.yml](.github/workflows/deploy.yml) : à chaque push sur `main`, GitHub installe les dépendances, lance le lint, construit le site et le publie.
+
+### Première mise en place
+
+1. Créer un dépôt sur GitHub, puis y pousser le projet :
+   ```bash
+   git init -b main
+   git add .
+   git commit -m "Initial commit"
+   git remote add origin https://github.com/<utilisateur>/<depot>.git
+   git push -u origin main
+   ```
+2. Sur GitHub : **Settings → Pages → Build and deployment → Source : GitHub Actions**.
+3. Le workflow se lance au push ; l'URL du site apparaît dans l'onglet **Actions** (et dans Settings → Pages), au format `https://<utilisateur>.github.io/<depot>/`.
+
+### Mises à jour
+
+Il suffit de pousser sur `main` :
+
+```bash
+git add .
+git commit -m "Description du changement"
+git push
+```
+
+Le workflow peut aussi être relancé à la main depuis l'onglet **Actions → Deploy to GitHub Pages → Run workflow**.
+
+> GitHub Pages est gratuit pour les dépôts publics ; un dépôt privé demande un plan payant.
+
+## Lien de téléchargement
+
+Le bouton « Télécharger » de l'accueil est désactivé tant que le jeu est en développement. Pour l'activer, remplacer le `href="#"` et retirer `aria-disabled`/`onClick` dans [src/App.tsx](src/App.tsx).
