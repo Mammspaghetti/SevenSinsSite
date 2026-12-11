@@ -200,20 +200,92 @@ h2 {
   position: absolute;
   left: -10%;
   right: -10%;
-  bottom: -30%;
-  height: 60%;
-  background: radial-gradient(ellipse at 50% 100%, rgba(163, 28, 28, 0.35), transparent 65%);
-  animation: glow 6s ease-in-out infinite alternate;
+  bottom: -15%;
+  height: 40%;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(255, 90, 20, 0.4), transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(190, 25, 15, 0.5), transparent 75%);
+  animation: crackle-glow 1.3s steps(1, end) infinite;
+}
+
+.infernal-fire {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22svh;
+  /* fondu pour que les flammes se dissolvent vers le haut */
+  mask-image: linear-gradient(to top, #000 30%, transparent);
+}
+
+.flame {
+  position: absolute;
+  bottom: -4svh;
+  border-radius: 50% 50% 45% 45% / 80% 80% 25% 25%;
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    rgba(255, 200, 70, 0.9) 0%,
+    rgba(255, 110, 20, 0.75) 30%,
+    rgba(185, 25, 15, 0.55) 60%,
+    transparent 80%
+  );
+  filter: blur(8px);
+  transform-origin: 50% 100%;
+  mix-blend-mode: screen;
+  animation: flicker ease-in-out infinite;
 }
 
 .ember {
   position: absolute;
   bottom: -10px;
   border-radius: 50%;
-  background: var(--blood-bright);
-  box-shadow: 0 0 8px 1px rgba(163, 28, 28, 0.7);
+  background: #ff7a1f;
+  box-shadow: 0 0 10px 2px rgba(255, 100, 20, 0.85);
   opacity: 0;
   animation: rise linear infinite;
+}
+
+/* Rythme irrégulier : le feu crépite plutôt qu'il ne ondule */
+@keyframes flicker {
+  0% {
+    transform: scale(1, 0.7) skewX(-4deg);
+    opacity: 0.6;
+  }
+  15% {
+    transform: scale(0.92, 1.15) skewX(5deg);
+    opacity: 1;
+  }
+  30% {
+    transform: scale(1.05, 0.8) skewX(-2deg);
+    opacity: 0.7;
+  }
+  45% {
+    transform: scale(0.88, 1.05) skewX(3deg);
+    opacity: 0.95;
+  }
+  60% {
+    transform: scale(1.08, 0.72) skewX(-5deg);
+    opacity: 0.55;
+  }
+  80% {
+    transform: scale(0.95, 1.2) skewX(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1, 0.7) skewX(-4deg);
+    opacity: 0.6;
+  }
+}
+
+@keyframes crackle-glow {
+  0% { opacity: 0.7; }
+  12% { opacity: 1; }
+  25% { opacity: 0.55; }
+  38% { opacity: 0.95; }
+  52% { opacity: 0.65; }
+  66% { opacity: 1; }
+  80% { opacity: 0.6; }
+  92% { opacity: 0.9; }
 }
 
 @keyframes rise {
@@ -241,6 +313,7 @@ h2 {
 
 @media (prefers-reduced-motion: reduce) {
   .ember,
+  .flame,
   .infernal-glow {
     animation: none;
   }

@@ -43,18 +43,42 @@ function Flame() {
 }
 
 // Braises montantes en fond : positions déterministes (pas de Math.random au rendu)
-const EMBERS = Array.from({ length: 22 }, (_, i) => ({
+const EMBERS = Array.from({ length: 45 }, (_, i) => ({
   left: (i * 47) % 100,
-  size: 2 + ((i * 5) % 4),
-  duration: 9 + ((i * 7) % 11),
+  size: 2 + ((i * 5) % 5),
+  duration: 7 + ((i * 7) % 11),
   delay: -((i * 3) % 14),
-  drift: ((i * 13) % 60) - 30,
+  drift: ((i * 13) % 80) - 40,
+}))
+
+// Langues de feu en bas de page : positions déterministes
+const FLAMES = Array.from({ length: 16 }, (_, i) => ({
+  left: i * 6.6 - 4,
+  width: 14 + ((i * 7) % 12),
+  height: 9 + ((i * 11) % 9),
+  duration: 0.7 + ((i * 5) % 9) / 10,
+  delay: -((i * 3) % 7) / 3,
 }))
 
 function Embers() {
   return (
     <div className="infernal" aria-hidden="true">
       <div className="infernal-glow" />
+      <div className="infernal-fire">
+        {FLAMES.map((f, i) => (
+          <span
+            key={i}
+            className="flame"
+            style={{
+              left: `${f.left}%`,
+              width: `${f.width}%`,
+              height: `${f.height}svh`,
+              animationDuration: `${f.duration}s`,
+              animationDelay: `${f.delay}s`,
+            }}
+          />
+        ))}
+      </div>
       {EMBERS.map((e, i) => (
         <span
           key={i}
