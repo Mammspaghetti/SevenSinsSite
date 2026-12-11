@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { SinCard } from './components/SinCard'
 import { SINS } from './data/sins'
+import { useStats } from './hooks/useStats'
 import './App.css'
 
 type Page = 'home' | 'note'
@@ -97,6 +98,25 @@ function Embers() {
   )
 }
 
+function Counters() {
+  const { visits, downloads, loading } = useStats()
+  const show = (n: number | null) =>
+    n === null ? (loading ? '…' : '—') : n.toLocaleString('fr-FR')
+
+  return (
+    <ul className="counters" aria-label="Statistiques">
+      <li>
+        <strong>{show(visits)}</strong>
+        <span>canards ont visité cette page</span>
+      </li>
+      <li>
+        <strong>{show(downloads)}</strong>
+        <span>canards ont téléchargé le jeu</span>
+      </li>
+    </ul>
+  )
+}
+
 function Home() {
   return (
     <main className="page page-home">
@@ -128,6 +148,8 @@ function Home() {
           ))}
         </div>
       </section>
+
+      <Counters />
     </main>
   )
 }

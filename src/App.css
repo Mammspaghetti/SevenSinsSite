@@ -168,6 +168,37 @@ h2 {
   color: var(--text);
 }
 
+/* ---------- Compteurs ---------- */
+.counters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 48px;
+  margin: 96px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.counters li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.counters strong {
+  font-family: var(--display);
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.counters span {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
 /* ---------- Cartes des péchés ---------- */
 .page-home {
   max-width: 1100px;
