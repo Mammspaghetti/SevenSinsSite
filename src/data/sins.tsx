@@ -12,10 +12,11 @@ export type Sin = {
   download?: string
 }
 
-// Archive de la démo, publiée en « Release » sur le dépôt Unity.
-// Le nom du fichier doit rester identique d'une version à l'autre pour que ce lien reste valable.
+// Archive de la démo, publiée en « Release » sur ce dépôt.
+// `latest/download/` suit toujours la dernière release : le nom du fichier (SevenSinsDemo.zip)
+// doit rester identique d'une version à l'autre pour que ce lien reste valable.
 export const DEMO_DOWNLOAD_URL =
-  'https://github.com/Mammspaghetti/TestSevenSins/releases/latest/download/SevenSins-Demo-Windows.zip'
+  'https://github.com/Mammspaghetti/SevenSinsSite/releases/latest/download/SevenSinsDemo.zip'
 
 const stroke = {
   fill: 'none',
