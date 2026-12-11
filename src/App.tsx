@@ -84,7 +84,7 @@ function Home() {
         s'oublie dans le noir.
       </p>
 
-      {/* TODO: remplacer par le vrai lien quand une build sera disponible */}
+      {/* Jeu complet : grisé tant qu'il n'est pas disponible. La démo se télécharge depuis la carte Préambule. */}
       <a
         className="download"
         href="#"
@@ -92,7 +92,7 @@ function Home() {
         onClick={(e) => e.preventDefault()}
       >
         Télécharger
-        <small>En cours de développement</small>
+        <small>Jeu complet · bientôt</small>
       </a>
 
       <section className="sins-section" aria-labelledby="sins-title">

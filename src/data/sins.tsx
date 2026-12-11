@@ -9,7 +9,13 @@ export type Sin = {
   original: string
   source: string
   status: 'demo' | 'locked'
+  download?: string
 }
+
+// Archive de la démo, publiée en « Release » sur le dépôt Unity.
+// Le nom du fichier doit rester identique d'une version à l'autre pour que ce lien reste valable.
+export const DEMO_DOWNLOAD_URL =
+  'https://github.com/Mammspaghetti/TestSevenSins/releases/latest/download/SevenSins-Demo-Windows.zip'
 
 const stroke = {
   fill: 'none',
@@ -22,9 +28,10 @@ const stroke = {
 export const SINS: Sin[] = [
   {
     numeral: '0',
-    name: 'Préambule',
-    object: 'Les Limbes · Démo',
+    name: 'Les Limbes',
+    object: 'Préambule',
     status: 'demo',
+    download: DEMO_DOWNLOAD_URL,
     icon: () => (
       <svg viewBox="0 0 100 100" {...stroke}>
         <path d="M22 90 V44 C22 22 36 10 50 10 C64 10 78 22 78 44 V90" />

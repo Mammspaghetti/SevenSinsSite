@@ -158,12 +158,8 @@ h2 {
   text-transform: uppercase;
   text-decoration: none;
   cursor: not-allowed;
-  transition: background 0.3s, border-color 0.3s;
-}
-
-.download:hover {
-  background: rgba(122, 20, 20, 0.18);
-  border-color: var(--blood-bright);
+  filter: grayscale(1);
+  opacity: 0.4;
 }
 
 .download small {
