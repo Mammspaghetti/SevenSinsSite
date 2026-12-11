@@ -1,0 +1,178 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  justify-items: center;
+}
+
+.card {
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.card:focus-visible {
+  outline: 1px solid var(--blood-bright);
+  outline-offset: 6px;
+}
+
+.card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.4, 0.1, 0.2, 1);
+}
+
+.is-flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 20px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #151212 0%, #0d0b0b 100%);
+  backface-visibility: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.card:hover .card-face {
+  border-color: var(--blood);
+  box-shadow: 0 0 30px rgba(122, 20, 20, 0.25);
+}
+
+.card-front::after,
+.card-back::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(122, 20, 20, 0.35);
+  pointer-events: none;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  gap: 16px;
+}
+
+.card-numeral {
+  font-size: 14px;
+  letter-spacing: 0.3em;
+  color: var(--blood-bright);
+}
+
+.card-icon {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 12px 0;
+  color: var(--blood-bright);
+}
+
+.card-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.card-name {
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  color: var(--text-h);
+}
+
+.card-object {
+  font-size: 13px;
+  font-style: italic;
+}
+
+.card-quote {
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--text-h);
+}
+
+.card-original {
+  font-size: 11px;
+  line-height: 1.4;
+  opacity: 0.6;
+}
+
+.card-source {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--blood-bright);
+}
+
+.card-status {
+  margin-top: 8px;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+/* Carte active (démo) */
+.card-demo .card-face {
+  border-color: var(--blood);
+  box-shadow: 0 0 36px rgba(122, 20, 20, 0.3);
+}
+
+.card-demo .card-status {
+  color: var(--blood-bright);
+}
+
+/* Cartes verrouillées : grisées */
+.card-locked {
+  filter: grayscale(1);
+  opacity: 0.45;
+  transition: opacity 0.3s;
+}
+
+.card-locked:hover,
+.card-locked:focus-visible {
+  opacity: 0.7;
+}
+
+.card-locked .card-icon,
+.card-locked .card-numeral,
+.card-locked .card-source {
+  color: #6b6560;
+}
+
+@media (max-width: 960px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-inner {
+    transition: none;
+  }
+}

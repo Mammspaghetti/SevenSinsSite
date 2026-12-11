@@ -6,9 +6,10 @@
   --blood: #7a1414;
   --blood-bright: #a31c1c;
   --border: #241f1f;
-  --serif: Georgia, 'Times New Roman', serif;
+  --serif: 'IM Fell English', Georgia, 'Times New Roman', serif;
+  --display: 'UnifrakturCook', 'IM Fell English', Georgia, serif;
 
-  font: 18px/1.6 var(--serif);
+  font: 19px/1.6 var(--serif);
   color: var(--text);
   background: var(--bg);
   color-scheme: dark;
